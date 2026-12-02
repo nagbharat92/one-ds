@@ -509,6 +509,35 @@ test("tooltips use arrowless inverse pill geometry", async ({ page }) => {
   expect(geometry.gap).toBeCloseTo(4)
 })
 
+test("Popover expressive size uses shared geometry and type without changing elevation", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("oneds-theme", "system"))
+  await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" })
+  await page.goto("/#/popover")
+
+  await page.locator("#popover-default").getByRole("button", { name: "Open popover" }).click()
+  const expressive = page.locator('[data-slot="popover-content"][data-size="expressive"]')
+  await expect(expressive).toBeVisible()
+  await expect(expressive).toHaveCSS("border-radius", "42px")
+  await expect(expressive).toHaveCSS("padding", "24px")
+  await expect(expressive).toHaveCSS("row-gap", "24px")
+  await expect(expressive.locator('[data-slot="popover-header"]')).toHaveCSS("row-gap", "8px")
+  await expect(expressive.locator('[data-slot="popover-title"]')).toHaveCSS("font-size", "20px")
+  await expect(expressive.locator('[data-slot="popover-title"]')).toHaveCSS("line-height", "28px")
+  await expect(expressive.locator('[data-slot="popover-title"]')).toHaveCSS("font-weight", "700")
+  await expect(expressive.locator('[data-slot="popover-description"]')).toHaveCSS("font-size", "16px")
+  await expect(expressive.locator('[data-slot="popover-description"]')).toHaveCSS("line-height", "24px")
+  expect(await expressive.evaluate(element => getComputedStyle(element).boxShadow)).not.toBe("none")
+
+  await page.keyboard.press("Escape")
+  await page.locator("#popover-sides").getByRole("button", { name: "top", exact: true }).click()
+  const defaultPopover = page.locator('[data-slot="popover-content"][data-size="default"]')
+  await expect(defaultPopover).toBeVisible()
+  await expect(defaultPopover).toHaveCSS("border-radius", "10px")
+  await expect(defaultPopover).toHaveCSS("padding", "12px")
+  await expect(defaultPopover).toHaveCSS("row-gap", "12px")
+  await expect(defaultPopover.locator('[data-slot="popover-header"]')).toHaveCSS("row-gap", "2px")
+})
+
 test("the floating sidebar tooltip opens inward", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" })
   await page.goto("/#/accordion")

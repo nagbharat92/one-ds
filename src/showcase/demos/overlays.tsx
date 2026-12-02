@@ -766,22 +766,20 @@ export const overlaysDemos: ComponentEntry[] = [
         <PopoverTrigger asChild>
           <Button variant="secondary">Open popover</Button>
         </PopoverTrigger>
-        <PopoverContent className="w-80">
-          <div className="grid gap-3">
-            <div className="space-y-1">
-              <h4 className="font-medium leading-none">Dimensions</h4>
-              <p className="text-sm text-muted-foreground">
-                Set the dimensions for the layer.
-              </p>
-            </div>
-            <div className="grid grid-cols-3 items-center gap-4">
-              <Label htmlFor="demo-pop-width">Width</Label>
-              <Input
-                id="demo-pop-width"
-                defaultValue="100%"
-                className="col-span-2 h-8"
-              />
-            </div>
+        <PopoverContent size="expressive" className="w-80">
+          <PopoverHeader>
+            <PopoverTitle>Dimensions</PopoverTitle>
+            <PopoverDescription>
+              Set the dimensions for the layer.
+            </PopoverDescription>
+          </PopoverHeader>
+          <div className="grid grid-cols-3 items-center gap-4">
+            <Label htmlFor="demo-pop-width">Width</Label>
+            <Input
+              id="demo-pop-width"
+              defaultValue="100%"
+              className="col-span-2"
+            />
           </div>
         </PopoverContent>
       </Popover>
@@ -790,7 +788,16 @@ export const overlaysDemos: ComponentEntry[] = [
   <PopoverTrigger asChild>
     <Button variant="secondary">Open popover</Button>
   </PopoverTrigger>
-  <PopoverContent className="w-80">Place content here.</PopoverContent>
+  <PopoverContent size="expressive" className="w-80">
+    <PopoverHeader>
+      <PopoverTitle>Dimensions</PopoverTitle>
+      <PopoverDescription>Set the dimensions for the layer.</PopoverDescription>
+    </PopoverHeader>
+    <div className="grid grid-cols-3 items-center gap-4">
+      <Label htmlFor="popover-width">Width</Label>
+      <Input id="popover-width" defaultValue="100%" className="col-span-2" />
+    </div>
+  </PopoverContent>
 </Popover>`,
     examples: [
       {

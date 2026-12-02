@@ -21,16 +21,20 @@ function PopoverContent({
   className,
   align = "center",
   sideOffset = 4,
+  size = "default",
   ...props
-}: React.ComponentProps<typeof PopoverPrimitive.Content>) {
+}: React.ComponentProps<typeof PopoverPrimitive.Content> & {
+  size?: "default" | "expressive"
+}) {
   return (
     <PopoverPrimitive.Portal>
       <PopoverPrimitive.Content
         data-slot="popover-content"
+        data-size={size}
         align={align}
         sideOffset={sideOffset}
         className={cn(
-          "z-50 flex w-72 origin-top flex-col gap-(--space-sm) overflow-hidden rounded-lg bg-popover p-(--space-sm) text-sm text-popover-foreground shadow-(--elevation-floating) ring-1 ring-(--elevation-stroke) outline-hidden duration-(--speed-swift) data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
+          "group/popover-content z-50 flex w-72 origin-top flex-col gap-(--popover-gap) overflow-hidden rounded-(--popover-radius) bg-popover p-(--popover-padding) text-sm text-popover-foreground shadow-(--elevation-floating) ring-1 ring-(--elevation-stroke) outline-hidden duration-(--speed-swift) data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 data-[size=expressive]:[--popover-gap:var(--expressive-space-section)] data-[size=expressive]:[--popover-header-gap:var(--expressive-space-pair)] data-[size=expressive]:[--popover-padding:var(--expressive-space-section)] data-[size=expressive]:[--popover-radius:var(--expressive-surface-radius)]",
           className
         )}
         {...props}
@@ -49,7 +53,10 @@ function PopoverHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="popover-header"
-      className={cn("flex flex-col gap-(--space-hairline) text-sm", className)}
+      className={cn(
+        "flex flex-col gap-(--popover-header-gap) text-sm",
+        className
+      )}
       {...props}
     />
   )
@@ -59,7 +66,10 @@ function PopoverTitle({ className, ...props }: React.ComponentProps<"h2">) {
   return (
     <div
       data-slot="popover-title"
-      className={cn("font-medium", className)}
+      className={cn(
+        "font-medium group-data-[size=expressive]/popover-content:font-bold",
+        className
+      )}
       {...props}
     />
   )
