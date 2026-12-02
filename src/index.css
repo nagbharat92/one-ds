@@ -917,6 +917,9 @@
     --dialog-max-height: calc(100svh - var(--spacing) * 16);
     --drawer-inset: var(--space-xs);
     --drawer-width: 75%;
+    --drawer-radius: var(--radius-xl);
+    --drawer-padding: var(--space-md);
+    --drawer-content-gap: var(--space-xs);
 
     /* Sidebar geometry and motion. */
     --sidebar-primary: oklch(0.205 0 0);
@@ -2251,6 +2254,16 @@
 }
 
 @layer components {
+  [data-slot="drawer-content"][data-size="expressive"] [data-slot="drawer-title"] {
+    font-size: var(--expressive-title-size);
+    line-height: var(--expressive-title-leading);
+  }
+
+  [data-slot="drawer-content"][data-size="expressive"] [data-slot="drawer-description"] {
+    font-size: var(--expressive-body-size);
+    line-height: var(--expressive-body-leading);
+  }
+
   [data-slot="search-input"] {
     --field-radius: var(--field-search-radius);
   }

@@ -507,7 +507,7 @@ export const overlaysDemos: ComponentEntry[] = [
         <DrawerTrigger asChild>
           <Button variant="secondary">Open drawer</Button>
         </DrawerTrigger>
-        <DrawerContent>
+        <DrawerContent size="expressive">
           <DrawerHeader>
             <DrawerTitle>Move goal</DrawerTitle>
             <DrawerDescription>Set your daily activity goal.</DrawerDescription>
@@ -525,7 +525,7 @@ export const overlaysDemos: ComponentEntry[] = [
   <DrawerTrigger asChild>
     <Button variant="secondary">Open drawer</Button>
   </DrawerTrigger>
-  <DrawerContent>
+  <DrawerContent size="expressive">
     <DrawerHeader>
       <DrawerTitle>Move goal</DrawerTitle>
       <DrawerDescription>Set your daily activity goal.</DrawerDescription>
